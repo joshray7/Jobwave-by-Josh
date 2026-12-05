@@ -17,17 +17,31 @@
 
 
 {% block content %}
+<style>
+    /* Mobile full-screen search (Google-style) */
+    .jw-search-overlay { display:none; position:fixed; inset:0; z-index:1000; flex-direction:column; overflow-y:auto; -webkit-overflow-scrolling:touch; }
+    .jw-search-overlay.open { display:flex; }
+    .jw-search-bar { display:flex; align-items:center; gap:8px; padding:10px 12px; border-bottom:1px solid var(--border); position:sticky; top:0; background:inherit; }
+    .jw-search-back { background:none; border:0; color:var(--text); font-size:1.1rem; padding:10px; cursor:pointer; }
+    .jw-search-input { flex:1; min-width:0; background:transparent; border:0; outline:0; color:var(--text); font-size:1rem; padding:10px 4px; }
+    .jw-search-input::placeholder { color:var(--text-muted); }
+    .jw-search-chips { display:flex; flex-wrap:wrap; gap:10px; padding:18px 14px 8px; }
+    .jw-chip { display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid var(--border); border-radius:999px; background:transparent; color:var(--text); font-size:0.9rem; cursor:pointer; }
+    .jw-chip i { color:var(--mint); }
+    .jw-search-hint { text-align:center; padding:28px 24px; color:var(--text-dim); }
+    .jw-search-hint h3 { margin-bottom:8px; color:var(--text); }
+</style>
 
 <!-- Search Form -->
 <form method="GET" action="{{ url_for('jobs') }}" id="search-form">
   <div class="search-form-grid">
     <div class="search-bar search-keyword">
       <span class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
-      <input type="text" name="q" value="{{ q }}" placeholder="Job title, company, skill…" id="live-search" autocomplete="off">
+      <input type="text" name="q" value="{{ q }}" placeholder="Job title, company, skill…" id="live-search" autocomplete="off" enterkeyhint="search">
     </div>
     <div class="search-bar search-location">
       <span class="search-icon"><i class="fa-solid fa-location-dot"></i></span>
-      <input type="text" name="location" value="{{ location }}" placeholder="Location…">
+      <input type="text" name="location" value="{{ location }}" placeholder="Location…" autocomplete="off" enterkeyhint="search">
     </div>
     <select name="type" class="form-control">
       <option value="">All Types</option>
@@ -131,7 +145,7 @@
       {% endif %}
     </div>
 
-    {% if job.salary_min %}
+    {% if job.salary_min and job.salary_max %}
     <div class="job-salary">${{ '{:,.0f}'.format(job.salary_min/1000) }}k — ${{ '{:,.0f}'.format(job.salary_max/1000) }}k</div>
     {% endif %}
 
@@ -192,9 +206,99 @@
 </div>
 {% endif %}
 
+<!-- Mobile full-screen search overlay (outside the search form: forms cannot be nested) -->
+<div class="jw-search-overlay" id="jw-search-overlay" role="dialog" aria-modal="true" aria-label="Search jobs">
+  <form class="jw-search-bar" id="jw-search-form" autocomplete="off">
+    <button type="button" class="jw-search-back" id="jw-search-back" aria-label="Close search"><i class="fa-solid fa-arrow-left"></i></button>
+    <input type="search" id="jw-search-input" class="jw-search-input" placeholder="Search jobs, companies, skills…" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+  </form>
+  <div class="jw-search-chips">
+    <button type="button" class="jw-chip" data-type="remote"><i class="fa-solid fa-house-laptop"></i> Remote jobs</button>
+    <button type="button" class="jw-chip" data-location="Lagos"><i class="fa-solid fa-location-dot"></i> Jobs in Lagos</button>
+    <button type="button" class="jw-chip" data-location="Abuja"><i class="fa-solid fa-location-dot"></i> Jobs in Abuja</button>
+    <button type="button" class="jw-chip" data-experience="entry"><i class="fa-solid fa-user-graduate"></i> Entry-level</button>
+    <button type="button" class="jw-chip" data-type="internship"><i class="fa-solid fa-graduation-cap"></i> Internships</button>
+    <button type="button" class="jw-chip" data-q="developer"><i class="fa-solid fa-laptop-code"></i> Software developer</button>
+    <button type="button" class="jw-chip" data-q="sales"><i class="fa-solid fa-chart-line"></i> Sales</button>
+    <button type="button" class="jw-chip" data-q="accountant"><i class="fa-solid fa-calculator"></i> Accounting</button>
+    <button type="button" class="jw-chip" data-q="bank"><i class="fa-solid fa-building-columns"></i> Banking</button>
+    <button type="button" class="jw-chip" data-q="customer service"><i class="fa-solid fa-headset"></i> Customer service</button>
+  </div>
+  <div class="jw-search-hint">
+    <h3>Search by title, company, skill or place</h3>
+    <p>Try one keyword, like sales or accountant, or tap a shortcut above.</p>
+  </div>
+</div>
 
 {% endblock %}
 
 {% block scripts %}
+<script>
+(function () {
+  const overlay = document.getElementById('jw-search-overlay');
+  const input = document.getElementById('jw-search-input');
+  const form = document.getElementById('jw-search-form');
+  const backBtn = document.getElementById('jw-search-back');
+  const qField = document.querySelector('input[name="q"]');
+  if (!overlay || !input || !form || !qField) return;  // fail quietly: the normal form still works
+  document.body.appendChild(overlay);  // keep it out of any transformed parent so "fixed" means the screen
+  const mobile = window.matchMedia('(max-width: 768px)');
+
+  // Read the page's real background instead of guessing a CSS variable name
+  function overlayBg() {
+    const bg = getComputedStyle(document.body).backgroundColor;
+    if (bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') return bg;
+    return document.documentElement.getAttribute('data-theme') === 'light' ? '#ffffff' : '#050510';
+  }
+
+  function openSearch() {
+    if (!mobile.matches || overlay.classList.contains('open')) return;
+    overlay.style.background = overlayBg();
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    input.value = qField.value;
+    qField.blur();
+    input.focus();
+    input.setSelectionRange(input.value.length, input.value.length);
+  }
+
+  function closeSearch() {
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+    qField.blur();
+  }
+
+  function go(params) {
+    const query = params.toString();
+    window.location.href = '{{ url_for("jobs") }}' + (query ? '?' + query : '');
+  }
+
+  qField.addEventListener('focus', openSearch);
+  qField.addEventListener('click', openSearch);
+  backBtn.addEventListener('click', closeSearch);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSearch(); });
+
+  // Typed search: keep the current filters, change the keyword, go back to page 1
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const params = new URLSearchParams(window.location.search);
+    const term = input.value.trim();
+    if (term) { params.set('q', term); } else { params.delete('q'); }
+    params.delete('page');
+    go(params);
+  });
+
+  // Shortcuts: a fresh search using only that shortcut's filters
+  overlay.querySelectorAll('.jw-chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      const params = new URLSearchParams();
+      ['q', 'location', 'type', 'experience'].forEach(function (key) {
+        if (chip.dataset[key]) params.set(key, chip.dataset[key]);
+      });
+      go(params);
+    });
+  });
+})();
+</script>
 
 {% endblock %}

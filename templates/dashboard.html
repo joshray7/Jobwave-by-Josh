@@ -90,7 +90,7 @@
           <a href="{{ url_for('applications') }}" class="btn btn-ghost btn-sm">View All</a>
         </div>
         <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px;">
-          {% set statuses = [('applied','badge-indigo','📨'),('interview','badge-amber','💬'),('offer','badge-green','🎉'),('rejected','badge-red','✕')] %}
+          {% set statuses = [('applied','badge-indigo',''),('interview','badge-amber',''),('offer','badge-green',''),('rejected','badge-red','')] %}
           {% for status, cls, icon in statuses %}
           {% set count = status_counts.get(status, 0) %}
           <div style="display:flex;align-items:center;justify-content:space-between;">

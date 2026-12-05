@@ -1,0 +1,14 @@
+import uuid
+import app as app_module
+
+
+def test_jobs_page_renders_with_mobile_search_overlay():
+    app_module.limiter.enabled = False
+    client = app_module.app.test_client()
+    tag = uuid.uuid4().hex[:8]
+    client.post('/register', data={'name': 'Tester', 'username': f'u_{tag}',
+                                   'email': f'{tag}@example.com', 'password': 'secret123'})
+    client.post('/choose-account-type', data={'account_type': 'user'})
+    resp = client.get('/jobs')
+    assert resp.status_code == 200
+    assert 'jw-search-overlay' in resp.get_data(as_text=True)
