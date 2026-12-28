@@ -58,7 +58,8 @@ def extract_tags(text: str) -> str:
         'driving', 'agriculture', 'banking', 'insurance', 'manufacturing',
         'telecom', 'media', 'entertainment', 'research', 'consulting', 'real estate',
         'education', 'nursing', 'pharmacy', 'law', 'supply chain',
-        'tourism', 'research', 'consulting', 'real estate',
+        'tourism', 'research', 'consulting', 'real estate', 'trading', 'finance', 'data', 'analytics', 'ai', 'machine learning',
+        'project management', 'product management', 
     ]
     text = text.lower()
     found = [k for k in keywords if k in text]
@@ -224,6 +225,14 @@ MYJOBMAG_PROFILES = [
     {'name': 'MyJobMag — Construction & Real Estate', 'category': 'construction-real-estate', 'num_pages': 1},
     {'name': 'MyJobMag — Logistics & Supply Chain', 'category': 'logistics-supply-chain', 'num_pages': 1},
     {'name': 'MyJobMag — Hospitality & Tourism', 'category': 'hospitality-tourism', 'num_pages': 1},
+    {'name': 'MyJobMag — Security & Defense', 'category': 'security-defense', 'num_pages': 1},
+    {'name': 'MyJobMag — Agriculture & Farming', 'category': 'agriculture-farming', 'num_pages': 1},
+    {'name': 'MyJobMag — Banking & Insurance', 'category': 'banking-insurance', 'num_pages': 1},
+    {'name': 'MyJobMag — Trading & Finance', 'category': 'trading-finance', 'num_pages': 1},
+    {'name': 'MyJobMag — Media & Entertainment', 'category': 'media-entertainment', 'num_pages': 1},
+    {'name': 'MyJobMag — Research & Consulting', 'category': 'research-consulting', 'num_pages': 1},
+    {'name': 'MyJobMag — Data & Analytics', 'category': 'data-analytics', 'num_pages': 1},
+    {'name': 'MyJobMag — AI & Machine Learning', 'category': 'ai-machine-learning', 'num_pages': 1},
 ]
 
 

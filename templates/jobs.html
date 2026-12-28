@@ -30,6 +30,9 @@
     .jw-chip i { color:var(--mint); }
     .jw-search-hint { text-align:center; padding:28px 24px; color:var(--text-dim); }
     .jw-search-hint h3 { margin-bottom:8px; color:var(--text); }
+    .jw-suggest { list-style:none; margin:0; padding:0; }
+    .jw-suggest button { display:flex; align-items:center; gap:16px; width:100%; padding:14px 18px; background:none; border:0; color:var(--text); font-size:1rem; text-align:left; cursor:pointer; }
+    .jw-suggest i { color:var(--text-muted); }
 </style>
 
 <!-- Search Form -->
@@ -212,6 +215,7 @@
     <button type="button" class="jw-search-back" id="jw-search-back" aria-label="Close search"><i class="fa-solid fa-arrow-left"></i></button>
     <input type="search" id="jw-search-input" class="jw-search-input" placeholder="Search jobs, companies, skills…" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
   </form>
+  <ul class="jw-suggest" id="jw-suggest"></ul>
   <div class="jw-search-chips">
     <button type="button" class="jw-chip" data-type="remote"><i class="fa-solid fa-house-laptop"></i> Remote jobs</button>
     <button type="button" class="jw-chip" data-location="Lagos"><i class="fa-solid fa-location-dot"></i> Jobs in Lagos</button>
@@ -298,6 +302,62 @@
       go(params);
     });
   });
+
+  // Live suggestions
+  const list = document.getElementById('jw-suggest');
+  const chips = overlay.querySelector('.jw-search-chips');
+  const hint = overlay.querySelector('.jw-search-hint');
+  let timer;
+  let latest = 0;
+
+  function addRow(label, term) {
+    const li = document.createElement('li');
+    const btn = document.createElement('button');
+    const icon = document.createElement('i');
+    const text = document.createElement('span');
+    btn.type = 'button';
+    icon.className = 'fa-solid fa-magnifying-glass';
+    text.textContent = label;  // never innerHTML: titles come from scraped sites
+    btn.append(icon, text);
+    btn.addEventListener('click', function () {
+      go(new URLSearchParams({ q: term }));
+    });
+    li.appendChild(btn);
+    list.appendChild(li);
+  }
+
+  function render(term, titles) {
+    list.replaceChildren();
+    addRow('Search for "' + term + '"', term);
+    titles.forEach(function (title) { addRow(title, title); });
+  }
+
+  function updateSuggestions() {
+    clearTimeout(timer);
+    const term = input.value.trim();
+    const request = ++latest;
+    const typing = term.length >= 2;
+    chips.style.display = typing ? 'none' : '';
+    hint.style.display = typing ? 'none' : '';
+    if (!typing) { list.replaceChildren(); return; }
+
+    render(term, []);  // the page changes immediately
+    timer = setTimeout(function () {
+      fetch('/api/search-suggestions?q=' + encodeURIComponent(term))
+        .then(function (res) {
+          if (!res.ok) throw new Error('Suggestions failed: ' + res.status);
+          return res.json();
+        })
+        .then(function (titles) {
+          if (request === latest) render(term, titles);  // ignore late replies
+        })
+        .catch(function (err) { console.warn(err); });
+    }, 250);  // debounce: wait for a pause in typing
+  }
+
+  input.addEventListener('input', updateSuggestions);
+  qField.addEventListener('focus', updateSuggestions);
+  qField.addEventListener('click', updateSuggestions);
 })();
 </script>
 

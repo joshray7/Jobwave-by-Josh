@@ -74,7 +74,8 @@ def extract_tags(text: str) -> str:
         'healthcare', 'medical', 'legal', 'procurement', 'ict', 'software',
         'construction', 'oil and gas', 'ngo', 'hospitality', 'retail', 'security',
         'driving', 'agriculture', 'banking', 'insurance', 'manufacturing', 'telecom', 
-        'media', 'entertainment', 'research', 'consulting', 'real estate',
+        'media', 'entertainment', 'research', 'consulting', 'real estate', 'trading', 
+        'data', 'analytics', 'ai', 'machine learning',  'supply chain', 'project management', 'product management',
     ]
     text = text.lower()
     found = [k for k in keywords if k in text]
@@ -259,6 +260,17 @@ JOBBERMAN_PROFILES = [
     {'name': 'Jobberman — Teaching & Education', 'category_path': 'research-teaching-training', 'num_pages': 1},
     {'name': 'Jobberman — Finance & Accounting', 'category_path': 'accounting-auditing-finance', 'num_pages': 1},
     {'name': 'Jobberman — ICT & Software', 'category_path': 'software-data', 'num_pages': 1},
+    {'name': 'Jobberman — Construction & Real Estate', 'category_path': 'building-architecture', 'num_pages': 1},
+    {'name': 'Jobberman — Logistics & Supply Chain', 'category_path': 'supply-chain-procurement', 'num_pages': 1},
+    {'name': 'Jobberman — Hospitality & Leisure', 'category_path': 'hospitality-leisure', 'num_pages': 1},
+    {'name': 'Jobberman — Security & Defense', 'category_path': 'security-services', 'num_pages': 1},
+    {'name': 'Jobberman — Agriculture & Farming', 'category_path': 'farming-agriculture', 'num_pages': 1},
+    {'name': 'Jobberman — Banking & Insurance', 'category_path': 'banking-investment', 'num_pages': 1},
+    {'name': 'Jobberman — Trading & Finance', 'category_path': 'trading-finance', 'num_pages': 1},
+    {'name': 'Jobberman — Media & Entertainment', 'category_path': 'media-arts-entertainment', 'num_pages': 1},
+    {'name': 'Jobberman — Research & Consulting', 'category_path': 'consulting-strategy', 'num_pages': 1},
+    {'name': 'Jobberman — Data & Analytics', 'category_path': 'software-data', 'num_pages': 1},
+    {'name': 'Jobberman — AI & Machine Learning', 'category_path': 'software-data', 'num_pages': 1},
 ]
 
 

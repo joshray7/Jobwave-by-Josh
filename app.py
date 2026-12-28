@@ -844,6 +844,27 @@ def saved_jobs():
         .order_by(SavedJob.saved_at.desc()).all()
     return render_template('saved.html', saved=saved)
 
+@app.route('/api/search-suggestions')
+@login_required
+@limiter.limit("60 per minute")
+def search_suggestions():
+    q = request.args.get('q', '').strip().lower()[:60]
+    if len(q) < 2:
+        return jsonify([])
+
+    rows = (
+        db.session.query(Job.title)
+        .filter(
+            Job.is_active.is_(True),
+            Job.approval_status == 'approved',
+            db.func.lower(Job.title).contains(q, autoescape=True),
+        )
+        .group_by(Job.title)
+        .order_by(db.func.count(Job.id).desc())
+        .limit(8)
+        .all()
+    )
+    return jsonify([row.title for row in rows])
 
 @app.route('/api/jobs/<int:job_id>/save', methods=['POST'])
 @login_required

@@ -44,7 +44,8 @@ def extract_tags(title: str, desc: str) -> str:
         'logistics', 'customer service', 'hr', 'human resources', 'admin',
         'teaching', 'healthcare', 'medical', 'legal', 'procurement', 'ict', 'software',
         'construction', 'oil and gas', 'ngo', 'hospitality', 'retail', 'security', 'driving', 'agriculture', 'banking', 'insurance',
-        'manufacturing', 'telecom', 'media', 'entertainment', 'research', 'consulting', 'real estate',
+        'manufacturing', 'telecom', 'media', 'entertainment', 'research', 'consulting', 'real estate', 'trading', 'finance', 'data', 'analytics', 'ai', 'machine learning',
+        'project management', 'product management', 'supply chain', 'tourism'
     ]
     text = (title + ' ' + (desc or '')[:1000]).lower()
     found = [k for k in keywords if k in text]
@@ -178,7 +179,7 @@ REMOTIVE_PROFILES = [
         'search': '',
     },
     {
-        'name': 'Remote Data & AI',
+        'name': 'Remote Data & Analytics',
         'category': 'data',
         'limit': 20,
         'search': '',
@@ -207,6 +208,55 @@ REMOTIVE_PROFILES = [
         'limit': 20,
         'search': '',
     },  
+    {
+        'name': 'Remote Customer Support',
+        'category': 'customer-support',
+        'limit': 20,
+        'search': '',
+    },
+    {
+        'name': 'Remote Trading & Finance',
+        'category': 'trading-finance',
+        'limit': 20,
+        'search': '',
+    },
+    {
+        'name': 'Remote HR & Admin',
+        'category': 'hr',
+        'limit': 20,
+        'search': '',
+    },
+    {
+        'name': 'Remote Writing & Content',
+        'category': 'writing',
+        'limit': 20,
+        'search': '',
+    },
+    {
+        'name': 'Remote Medical Jobs',
+        'category': 'medical',
+        'limit': 20,
+        'search': '',
+    },
+    {
+        'name': 'Remote Teaching & Education',
+        'category': 'teaching',
+        'limit': 20,
+        'search': '',
+    },
+    {
+        'name': 'Remote NGO & Nonprofit',
+        'category': 'ngo',
+        'limit': 20,
+        'search': '',
+    },
+    {
+        'name': 'Remote AI & Machine Learning',
+        'category': 'AI',
+        'limit': 20,
+        'search': '',
+    }
+
 ]
 
 

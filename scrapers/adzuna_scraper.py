@@ -181,7 +181,16 @@ ADZUNA_PROFILES = [
         'region': 'us',
         'keywords': 'machine learning AI engineer  generative ai',
     },
-    
+    {
+        'name': 'Adzuna Nigeria — Tech',
+        'region': 'ng',
+        'keywords': 'developer software engineer',
+    },
+    {
+        'name': 'Adzuna Nigeria — Trading & Finance',
+        'region': 'ng',
+        'keywords': 'trader financial analyst',
+    }
 
 ]
 

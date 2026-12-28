@@ -60,7 +60,8 @@ def extract_tags(text: str) -> str:
         'healthcare', 'medical', 'legal', 'procurement', 'ict', 'software',
         'construction', 'oil and gas', 'ngo', 'hospitality', 'retail', 'security',
         'driving', 'agriculture', 'banking', 'insurance', 'manufacturing', 'telecom', 
-        'media', 'entertainment', 'research', 'consulting', 'real estate',
+        'media', 'entertainment', 'research', 'consulting', 'real estate', 'trading', 'finance'
+        'data', 'analytics', 'ai', 'machine learning',  'supply chain', 'project management', 'product management',
         
     ]
     text = text.lower()
@@ -243,6 +244,14 @@ HOTNIGERIANJOBS_PROFILES = [
     {'name': 'HotNigerianJobs — Construction & Real Estate', 'industry_id': '129', 'num_pages': 1},
     {'name': 'HotNigerianJobs — Logistics & Supply Chain', 'field_id': '275', 'num_pages': 1},
     {'name': 'HotNigerianJobs — Hospitality & Tourism', 'industry_id': '130', 'num_pages': 1},
+    {'name': 'HotNigerianJobs — Security & Defense', 'industry_id': '131', 'num_pages': 1},
+    {'name': 'HotNigerianJobs — Agriculture & Farming', 'industry_id': '132', 'num_pages': 1},
+    {'name': 'HotNigerianJobs — Banking & Insurance', 'field_id': '230', 'num_pages': 1},
+    {'name': 'HotNigerianJobs — Trading & Finance', 'field_id': '231', 'num_pages': 1},
+    {'name': 'HotNigerianJobs — Media & Entertainment', 'field_id': '276', 'num_pages': 1},
+    {'name': 'HotNigerianJobs — Research & Consulting', 'field_id': '277', 'num_pages': 1},
+    {'name': 'HotNigerianJobs — Data & Analytics', 'field_id': '272', 'num_pages': 1},
+    {'name': 'HotNigerianJobs — AI & Machine Learning', 'field_id': '273', 'num_pages': 1},
 ]
 
 
