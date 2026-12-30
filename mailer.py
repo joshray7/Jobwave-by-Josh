@@ -144,12 +144,12 @@ def send_password_reset(to_email: str, reset_url: str, name: str):
       <span style="color:#8888ff;word-break:break-all;">{reset_url}</span></p>
     """
     client = get_client()
-    client.Emails.send({{
+    client.Emails.send({
         "from": f"{APP_NAME} <{FROM_EMAIL}>",
         "to": [to_email],
         "subject": "Reset your JobWave password",
         "html": base_html("Reset Password", body),
-    }})
+    })
 
 
 # ── Job Alert Email ────────────────────────────────────────────────────────────
@@ -158,7 +158,7 @@ def send_job_alert(to_email: str, name: str, keyword: str, jobs: list):
     jobs_html = ""
     for job in jobs[:8]:   # max 8 jobs per email
         salary = ""
-        if job.salary_min:
+        if job.salary_min and job.salary_max:
             salary = f'<div class="job-salary">${job.salary_min//1000:,}k - ${job.salary_max//1000:,}k</div>'
         jobs_html += f"""
         <div class="job-card">
@@ -205,16 +205,12 @@ def send_welcome(to_email: str, name: str):
       <a href="{APP_URL}/jobs" class="btn btn-mint">Start Browsing Jobs →</a>
     """
     client = get_client()
-    client.Emails.send({{
+    client.Emails.send({
         "from": f"{APP_NAME} <{FROM_EMAIL}>",
         "to": [to_email],
         "subject": f"Welcome to JobWave, {name}!",
         "html": base_html("Welcome", body),
-    }})
-
-
-def get_verification_serializer():
-    return URLSafeTimedSerializer(APP_SECRET_KEY)
+    })
 
 
 def send_verification_email(to_email: str, name: str):
