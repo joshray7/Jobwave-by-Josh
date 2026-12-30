@@ -7,6 +7,7 @@ import resend
 import os
 from datetime import datetime
 from itsdangerous import URLSafeTimedSerializer
+from html import escape
 
 APP_SECRET_KEY = os.environ.get('SECRET_KEY', 'dev-key-change-me')
 
@@ -220,7 +221,7 @@ def send_verification_email(to_email: str, name: str):
 
     body = f"""
       <h1>Confirm your email</h1>
-      <p>Hi {name}, welcome to JobWave. Please confirm your email address to activate your account.</p>
+      <p>Hi {escape(name)}, welcome to JobWave. Please confirm your email address to activate your account.</p>
       <a href="{verify_link}" class="btn">Verify Email Address</a>
       <div class="divider"></div>
       <p style="font-size:0.78rem;">If you didn't create a JobWave account, you can ignore this email.</p>

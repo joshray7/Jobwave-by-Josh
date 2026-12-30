@@ -538,7 +538,7 @@ def register():
             is_first_user = User.query.count() == 0
             user = User(name=name, email=email, username=username,
                         role='admin' if is_first_user else 'pending',
-                        is_verified=True)
+                        is_verified=is_first_user)
             user.set_password(password)
             db.session.add(user)
             try:
@@ -547,6 +547,10 @@ def register():
                 db.session.rollback()
                 flash('That email or username was just taken. Please try again.', 'error')
                 return render_template('register.html')
+            if not is_first_user:
+                from mailer import send_verification_email
+                threading.Thread(target=send_verification_email,
+                                 args=(user.email, user.name), daemon=True).start()
             login_user(user)
             flash(f'Welcome aboard, {name}!', 'success')
 

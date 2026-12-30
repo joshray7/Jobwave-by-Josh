@@ -2,7 +2,9 @@
 import os
 import tempfile
 import pytest
+import resend
 
+os.environ['RESEND_API_KEY'] = ''
 os.environ['SKIP_SCHEDULER'] = '1'
 os.environ['TELEGRAM_BOT_TOKEN'] = '1'
 os.environ['TELEGRAM_CHANNEL_ID'] = '1'
@@ -38,3 +40,7 @@ def db_session(flask_app):
         for table in reversed(app_module.db.metadata.sorted_tables):
             app_module.db.session.execute(table.delete())
         app_module.db.session.commit()
+
+@pytest.fixture(autouse=True)
+def no_real_emails(monkeypatch):
+    monkeypatch.setattr(resend.Emails, "send", lambda params: {})
